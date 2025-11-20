@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SendGrid + Azure Functions — Guia Técnico</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1>📧 SendGrid + Azure Functions</h1>
+      <p>Guia técnico completo: integração, código C#, e passo a passo para implantação</p>
+    </div>
+  </header>
+
+  <nav class="navbar">
+    <div class="container">
+      <ul>
+        <li><a href="#o-que-e">O que é?</a></li>
+        <li><a href="#aplicacao">Aplicação Profissional</a></li>
+        <li><a href="#passo-a-passo">Passo a Passo</a></li>
+        <li><a href="#codigo">Código em C#</a></li>
+        <li><a href="#azure-functions">Azure Functions</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Seção 1 -->
+    <section id="o-que-e" class="section">
+      <h2>🔍 O que é o SendGrid?</h2>
+      <div class="card">
+        <img src="https://marketing-image-production.s3.amazonaws.com/uploads/49c4c3a4cda1c07b5f9491d36a3c223b5e0b82a5d40e7e0e7c6f9e663c5c81bc67e1a8c80a96f3d2f8c4e86b6e52a8c1.png" alt="SendGrid Logo" class="logo-img">
+        <p>
+          <strong>SendGrid</strong> é uma plataforma de <strong>envio de e-mails transacionais e marketing</strong> baseada em nuvem,
+          usada por milhões de desenvolvedores e empresas para garantir entregabilidade, segurança e escalabilidade.
+        </p>
+        <p>
+          Oferece APIs REST, webhooks, análises em tempo real, templates dinâmicos, e conformidade com LGPD/GDPR.
+        </p>
+        <a href="https://sendgrid.com/" target="_blank" class="btn">Acessar sendgrid.com</a>
+      </div>
+    </section>
+
+    <!-- Seção 2 -->
+    <section id="aplicacao" class="section">
+      <h2>💼 Aplicação Profissional</h2>
+      <ul class="features">
+        <li>✅ <strong>Confirmação de cadastro</strong> (ex: "Bem-vindo ao nosso app!")</li>
+        <li>✅ <strong>Recuperação de senha</strong> com links temporários seguros</li>
+        <li>✅ <strong>Notificações transacionais</strong> (pedidos, faturas, status de entrega)</li>
+        <li>✅ <strong>Newsletters segmentadas</strong> com analytics (aberturas, cliques)</li>
+        <li>✅ <strong>Automação de fluxos</strong> via Marketing Campaigns</li>
+        <li>✅ <strong>E-mails com marca branca (DKIM/SPF)</strong> para aumentar taxa de entrega</li>
+      </ul>
+      <div class="alert">
+        ⚠️ <strong>Observação crítica:</strong> Em 31/03/2023, a Microsoft <strong>descontinuou</strong> o recurso “SendGrid” no Azure Marketplace.
+        Hoje, você deve se registrar diretamente em <a href="https://signup.sendgrid.com/" target="_blank">sendgrid.com</a> e integrar via API Key.
+      </div>
+    </section>
+
+    <!-- Seção 3 -->
+    <section id="passo-a-passo" class="section">
+      <h2>🛠️ Passo a Passo: Conta + API Key + Azure Functions</h2>
+
+      <h3>1. Criar conta no SendGrid</h3>
+      <div class="steps">
+        <div class="step">
+          <span class="step-number">1</span>
+          <p>Acesse <a href="https://signup.sendgrid.com/" target="_blank">https://signup.sendgrid.com/</a></p>
+          <img src="https://docs.sendgrid.com/images/start_free_account.png" alt="Tela de cadastro no SendGrid" class="step-img">
+        </div>
+        <div class="step">
+          <span class="step-number">2</span>
+          <p>Escolha o plano <strong>Free</strong> (100 e-mails/dia)</p>
+        </div>
+        <div class="step">
+          <span class="step-number">3</span>
+          <p>Confirme seu e-mail e complete o onboarding (verificação SPF/DKIM opcional, mas recomendada)</p>
+        </div>
+      </div>
+
+      <h3>2. Obter API Key</h3>
+      <div class="steps">
+        <div class="step">
+          <span class="step-number">1</span>
+          <p>No painel, vá em <strong>Settings → API Keys</strong></p>
+          <img src="https://docs.sendgrid.com/images/api_keys_nav.png" alt="Menu Settings > API Keys" class="step-img">
+        </div>
+        <div class="step">
+          <span class="step-number">2</span>
+          <p>Clique em <strong>Create API Key</strong></p>
+        </div>
+        <div class="step">
+          <span class="step-number">3</span>
+          <p>Dê um nome (ex: <code>AzureFunctionsKey</code>), selecione <strong>Full Access</strong> ou só <code>Mail Send</code> (recomendado)</p>
+          <img src="https://docs.sendgrid.com/images/create_api_key_scoped.png" alt="Criar chave com escopo mínimo" class="step-img">
+        </div>
+        <div class="step">
+          <span class="step-number">4</span>
+          <p>Copie a chave! Ela <strong>não será mostrada novamente</strong>.</p>
+          <div class="code-block">
+            <code>SG.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</code>
+          </div>
+        </div>
+      </div>
+
+      <h3>3. (Histórico) Recurso SendGrid no Azure (Descontinuado)</h3>
+      <div class="deprecated-note">
+        <p>⚠️ Até março/2023, era possível criar um recurso <strong>"SendGrid Account"</strong> diretamente no Azure:</p>
+        <ol>
+          <li>Portal do Azure → "Criar um recurso"</li>
+          <li>Pesquisar <code>SendGrid</code></li>
+          <li>Escolher plano (Free, Bronze, etc.)</li>
+          <li>Azure redirecionava para signup.sendgrid.com e sincronizava a chave automaticamente</li>
+        </ol>
+        <img src="https://docs.microsoft.com/pt-br/azure/sendgrid-dotnet-how-to-send-email/media/sendgrid-azure-create.png" alt="Tela antiga: SendGrid no Azure Marketplace" class="deprecated-img">
+        <p><strong>Hoje, isso não existe mais.</strong> Use a API Key do sendgrid.com diretamente.</p>
+      </div>
+    </section>
+
+    <!-- Seção 4 -->
+    <section id="codigo" class="section">
+      <h2>💻 Código em C# (.NET 6+ Isolated)</h2>
+      <p>Recomenda-se usar o <strong>modelo isolado (Isolated Worker)</strong>, pois o em-process será descontinuado em <strong>10/11/2026</strong>.</p>
+
+      <h3>1. Instalar o pacote NuGet</h3>
+      <div class="code-block">
+        <pre><code>dotnet add package Microsoft.Azure.Functions.Worker.Extensions.SendGrid --version 3.0.0</code></pre>
+      </div>
+
+      <h3>2. Função com Bindings</h3>
+      <div class="code-block">
+        <pre><code class="language-csharp">using Microsoft.Azure.Functions.Worker;
+using Microsoft.Azure.Functions.Worker.Http;
+using SendGrid.Helpers.Mail;
+
+namespace SendGridDemo;
+
+public static class SendEmailFunction
+{
+    [Function("SendWelcomeEmail")]
+    [SendGridOutput(ApiKeySetting = "SendGridApiKey")]
+    public static SendGridMessage Run(
+        [HttpTrigger(AuthorizationLevel.Function, "post")] HttpRequestData req,
+        FunctionContext context)
+    {
+        // Extrai dados do corpo da requisição (ex: JSON com email/nome)
+        var requestBody = new StreamReader(req.Body).ReadToEnd();
+        dynamic data = Newtonsoft.Json.JsonConvert.DeserializeObject(requestBody);
+
+        var msg = new SendGridMessage()
+        {
+            From = new EmailAddress("noreply@suamarca.com", "Sua Marca"),
+            Subject = "Bem-vindo ao nosso app!",
+            PlainTextContent = $"Olá {data.name}, obrigado por se cadastrar!",
+            HtmlContent = $@"<h2>Olá {data.name}</h2>
+                             <p>Seu cadastro foi confirmado.</p>"
+        };
+
+        msg.AddTo(new EmailAddress(data.email));
+
+        return msg;
+    }
+}</code></pre>
+      </div>
+
+      <h3>3. Configurar <code>local.settings.json</code></h3>
+      <div class="code-block">
+        <pre><code>{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "SendGridApiKey": "SG.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  }
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- Seção 5 -->
+    <section id="azure-functions" class="section">
+      <h2>☁️ Implantação no Azure Functions</h2>
+      <ol class="deploy-steps">
+        <li>Publique sua função: <code>func azure functionapp publish seu-app-name</code></li>
+        <li>No <strong>Portal do Azure</strong>, vá até seu Function App → <strong>Configurações → Configurações de aplicativo</strong></li>
+        <li>Adicione uma nova configuração:
+          <ul>
+            <li><strong>Nome:</strong> <code>SendGridApiKey</code></li>
+            <li><strong>Valor:</strong> sua chave <code>SG.xxxx...</code> (cole aqui)</li>
+          </ul>
+        </li>
+        <li><strong>Nunca commite sua chave no GitHub!</strong> Use Azure Key Vault para produção (opcional, mas recomendado)</li>
+      </ol>
+
+      <div class="tip">
+        💡 <strong>Dica:</strong> Teste localmente com <code>func start</code> e envie uma requisição POST com Postman:
+        <pre><code>{
+  "email": "teste@exemplo.com",
+  "name": "Juan"
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 Juan José Mancilla Callejas — Guia técnico não oficial. Baseado na documentação oficial da Microsoft e SendGrid.</p>
+      <p><a href="https://learn.microsoft.com/pt-br/azure/azure-functions/functions-bindings-sendgrid" target="_blank">Documentação oficial da Microsoft</a> | <a href="https://docs.sendgrid.com/" target="_blank">SendGrid Docs</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+/* style.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #fafafa;
+  }
+  
+  .container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  
+  .hero {
+    background: linear-gradient(135deg, #5e60ce, #4361ee);
+    color: white;
+    padding: 4rem 0;
+    text-align: center;
+  }
+  
+  .hero h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  
+  .hero p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+  }
+  
+  .navbar {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  
+  .navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1rem 0;
+  }
+  
+  .navbar a {
+    text-decoration: none;
+    color: #4361ee;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: background 0.3s;
+  }
+  
+  .navbar a:hover {
+    background: #f0f4ff;
+  }
+  
+  .section {
+    margin: 3rem 0;
+    scroll-margin-top: 80px;
+  }
+  
+  .section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: #2b2d42;
+    border-left: 4px solid #4361ee;
+    padding-left: 12px;
+  }
+  
+  .card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+  
+  .logo-img {
+    height: 60px;
+    margin-bottom: 1rem;
+  }
+  
+  .btn {
+    display: inline-block;
+    background: #4361ee;
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 1rem;
+  }
+  
+  .btn:hover {
+    background: #3a56d4;
+  }
+  
+  .features {
+    list-style: none;
+    padding: 1rem 0;
+  }
+  
+  .features li {
+    margin-bottom: 0.8rem;
+    padding-left: 1.5rem;
+    position: relative;
+  }
+  
+  .features li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.8rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4cc9f0;
+  }
+  
+  .alert {
+    background: #fff8e6;
+    border-left: 4px solid #ffb300;
+    padding: 1rem;
+    margin: 1.5rem 0;
+    border-radius: 0 6px 6px 0;
+  }
+  
+  .steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  
+  .step {
+    flex: 1 1 300px;
+    background: white;
+    border-radius: 8px;
+    padding: 1.2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  
+  .step-number {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    background: #4361ee;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-weight: bold;
+    margin-right: 8px;
+  }
+  
+  .step-img {
+    width: 100%;
+    border-radius: 6px;
+    margin-top: 0.8rem;
+    max-height: 200px;
+    object-fit: cover;
+    border: 1px solid #eee;
+  }
+  
+  .code-block {
+    background: #2d2d2d;
+    color: #f8f8f2;
+    padding: 1.2rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-family: 'Courier New', monospace;
+    margin: 1rem 0;
+  }
+  
+  .code-block code {
+    white-space: pre;
+    display: block;
+  }
+  
+  .deprecated-note {
+    background: #ffebee;
+    border-left: 4px solid #e53935;
+    padding: 1.2rem;
+    border-radius: 0 6px 6px 0;
+    margin: 2rem 0;
+  }
+  
+  .deprecated-img {
+    width: 100%;
+    max-width: 600px;
+    margin: 1rem 0;
+    border: 1px solid #ddd;
+  }
+  
+  .deploy-steps {
+    padding-left: 1.5rem;
+  }
+  
+  .deploy-steps li {
+    margin-bottom: 1rem;
+  }
+  
+  .tip {
+    background: #e3f2fd;
+    border-left: 4px solid #2196f3;
+    padding: 1rem;
+    border-radius: 0 6px 6px 0;
+  }
+  
+  .footer {
+    background: #2b2d42;
+    color: #ddd;
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 3rem;
+  }
+  
+  .footer a {
+    color: #4cc9f0;
+    text-decoration: none;
+  }
+  
+  .footer a:hover {
+    text-decoration: underline;
+  }
+  
+  /* Responsivo */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    .navbar ul { flex-direction: column; gap: 0.5rem; }
+    .steps { flex-direction: column; }
+  }
